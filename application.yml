@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: mybuddy-backend
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: 8080
+
+app:
+  openai:
+    api-key: ${OPENAI_API_KEY:your-openai-api-key-here}
+    model: gpt-4o
+    max-tokens: 4000
+    temperature: 0.7
+  
+  claude:
+    api-key: ${CLAUDE_API_KEY:your-claude-api-key-here}
+    model: claude-3-5-sonnet-20241022
+    max-tokens: 4000
+  
+  search:
+    bing:
+      api-key: ${BING_API_KEY:your-bing-api-key-here}
+      endpoint: https://api.bing.microsoft.com/v7.0/search
+    serpapi:
+      api-key: ${SERPAPI_KEY:your-serpapi-key-here}
+      endpoint: https://serpapi.com/search
+  
+  policy:
+    allowed-domains:
+      - "wikipedia.org"
+      - "github.com"
+      - "stackoverflow.com"
+      - "docs.oracle.com"
+      - "docs.microsoft.com"
+      - "developer.mozilla.org"
+      - "kotlinlang.org"
+      - "spring.io"
+    
+    blocked-keywords:
+      - "porn"
+      - "gambling"
+      - "illegal"
+      - "hack"
+    
+    max-search-results: 10
+    max-response-length: 2000
+
+logging:
+  level:
+    com.yourapp: DEBUG
+    org.springframework.web: INFO
+
